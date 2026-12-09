@@ -1,0 +1,17 @@
+{
+    "disponibles": [
+        "Comida",
+        "Bebida",
+        "Limpieza",
+        "Higiene",
+        "Mascotas"
+    ],
+    "productos": {
+        "Champú": "Higiene",
+        "Leche": "Bebida",
+        "atun": "Comida",
+        "Huevos": "Comida",
+        "Yogur de soja": "Comida",
+        "Atún": "Comida"
+    }
+}
