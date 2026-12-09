@@ -782,6 +782,80 @@ def mostrar_seccion(seccion):
         )
         boton_anadir.pack(pady=(10, 20))
 
+        # Sección de productos pendientes
+        marco_lista = ctk.CTkFrame(contenido)
+        marco_lista.pack(fill="both", expand=True, padx=30, pady=15)
+
+        ctk.CTkLabel(
+            marco_lista,
+            text="Productos pendientes de compra",
+            font=("Arial", 20, "bold")
+        ).pack(pady=15)
+
+        def actualizar_lista_compra():
+
+            # Eliminar las filas anteriores
+            for elemento in marco_lista.winfo_children():
+                if elemento != marco_lista.winfo_children()[0]:
+                    elemento.destroy()
+
+            # Cargar los productos actualizados
+            lista_compra = main.cargar_lista_compra()
+
+            if lista_compra:
+
+                for producto, cantidad in lista_compra.items():
+
+                    fila = ctk.CTkFrame(marco_lista)
+                    fila.pack(fill="x", padx=20, pady=5)
+
+                    ctk.CTkLabel(
+                        fila,
+                        text=producto
+                    ).pack(side="left", padx=15, pady=10)
+
+                    ctk.CTkLabel(
+                        fila,
+                        text=f"Cantidad: {cantidad}"
+                    ).pack(side="right", padx=15, pady=10)
+
+            else:
+                ctk.CTkLabel(
+                    marco_lista,
+                    text="No tienes productos pendientes de compra.",
+                    text_color="gray"
+                ).pack(pady=15)
+
+        # Cargar productos de la lista de compra
+        lista_compra = main.cargar_lista_compra()
+
+        if lista_compra:
+
+            for producto, cantidad in lista_compra.items():
+
+                fila = ctk.CTkFrame(marco_lista)
+                fila.pack(fill="x", padx=20, pady=5)
+
+                ctk.CTkLabel(
+                    fila,
+                    text=producto,
+                    font=("Arial", 16)
+                ).pack(side="left", padx=15, pady=10)
+
+                ctk.CTkLabel(
+                    fila,
+                    text=f"Cantidad: {cantidad}",
+                    font=("Arial", 16)
+                ).pack(side="right", padx=15, pady=10)
+
+        else:
+
+            ctk.CTkLabel(
+                marco_lista,
+                text="No tienes productos pendientes de compra.",
+                text_color="gray"
+            ).pack(pady=15)
+
 
     else:
 
